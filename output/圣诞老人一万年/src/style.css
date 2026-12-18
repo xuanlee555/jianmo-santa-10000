@@ -1,0 +1,106 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #08070a;
+  font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#stage-wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #171522 0%, #070609 80%);
+}
+
+#stage {
+  display: block;
+  width: min(100vw, calc(100vh * 9 / 16));
+  height: min(100vh, calc(100vw * 16 / 9));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
+}
+
+body.clean #stage-wrap { background: #000; }
+body.clean #stage { width: 100vw; height: 100vh; box-shadow: none; }
+body.clean #dock { display: none; }
+
+#dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(94vw, 560px);
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: rgba(14, 14, 20, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+
+#era-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+  padding-bottom: 2px;
+}
+#era-pills::-webkit-scrollbar { display: none; }
+
+.pill {
+  flex: 0 0 auto;
+  min-width: 82px;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.78);
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.12s;
+  text-align: center;
+}
+.pill span { display: block; font-size: 9px; opacity: 0.65; margin-bottom: 1px; }
+.pill:hover { background: rgba(255, 255, 255, 0.14); }
+.pill.active {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.58);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+#controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+#controls button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4f8;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+}
+#controls button:hover { background: rgba(255, 255, 255, 0.18); }
+#controls button.on {
+  background: rgba(235, 72, 72, 0.78);
+  border-color: rgba(255, 190, 190, 0.65);
+}
